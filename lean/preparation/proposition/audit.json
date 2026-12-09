@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Homogeneity at scalar zero gives p(0)=0. Either individual direction may vanish for a nonzero vector.",
+      "clause": "real-space-and-norm",
+      "conclusion": "These axioms yield the induced T₀-quasi-metric by taking d(x,y)=p(x−y).",
+      "definitions": "Nonnegativity supplies the codomain restriction. The other conjuncts are subadditivity, nonnegative homogeneity and simultaneous two-way separation.",
+      "dependencies": "Mathlib real numbers and real modules.",
+      "hypotheses": "The additive group and real module encode the vector space operations.",
+      "nonvacuity": "On ℝ, the positive part is an asymmetric norm and is allowed to vanish on negative inputs.",
+      "quantifiers": "All real vector spaces and all real-valued functions p that satisfy the norm axioms.",
+      "scope_and_credit": "Problem 8.7 and §2 on T₀ separation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty family every vector is an intersection point.",
+      "clause": "directed-double-ball",
+      "conclusion": "One point lies in all the double balls.",
+      "definitions": "Double balls impose the two directed bounds with radii rᵢ and sᵢ. Reindex arbitrary families by the range of their triples.",
+      "dependencies": "Mathlib subtraction and real order.",
+      "hypotheses": "Both real radius functions are pointwise nonnegative and satisfy the directed compatibility inequality.",
+      "nonvacuity": "The one-dimensional positive-part model has double balls [x−r,x+s].",
+      "quantifiers": "Every family of centres and finite nonnegative radii, with compatibility tested at all ordered pairs.",
+      "scope_and_credit": "Agyingi–Gaba §2, equation (1), p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 gives zero. The zero space is also represented inside the n=1 model.",
+      "clause": "finite-coordinate-distance",
+      "conclusion": "The asymmetric coordinate norm determines the distance u∞.",
+      "definitions": "The supremum over coordinates and zero is the maximum over the positive-part coordinates.",
+      "dependencies": "Mathlib Fin and the real supremum.",
+      "hypotheses": "Coordinate differences are evaluated in the same directed order as p(x−y).",
+      "nonvacuity": "Fin 1 recovers the real positive-part distance.",
+      "quantifiers": "A finite natural n and all vectors of Fin n → ℝ.",
+      "scope_and_credit": "Problem 8.7 and Agyingi–Gaba Lemma 2.4's coordinate formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite-dimensional real linear subspaces are closed in this topology. The dimension obstruction of the counterexample excludes every finite-dimensional linear embedding.",
+      "clause": "closed-linear-isometric-representation",
+      "conclusion": "The pointwise equality makes e an isometric isomorphism onto S. Negation is the existence of a space outside this family.",
+      "definitions": "S is a real submodule. Its closedness is in the usual finite product topology. A linear isomorphism preserves the norm iff it preserves the induced distance.",
+      "dependencies": "Mathlib submodules, linear equivalences and topology.",
+      "hypotheses": "q-hyperconvexity and the asymmetric norm are imposed on the input space.",
+      "nonvacuity": "The full space and zero subspace are available in each finite standard coordinate model.",
+      "quantifiers": "For every asymmetric q-hyperconvex real normed space, there exist n, S and a real-linear isomorphism e.",
+      "scope_and_credit": "Agyingi–Gaba Problem 8.7 in both HTML versions. The preceding products discussion is background for the finite-family question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60dfc8a6f923fecc5d0a81b96e13c551ae0e9e17b4e249496aa258acfcb35c3f",
+  "repository": "lean4human/L4H-20261209-010303-1DAB-AgyingiGaba87QHyperconvexAsymmetricNorm",
+  "reviewer_operation": "site-review-d7IfL2rU3uFG_XG86MqLm3XOhrODtnYIIMJkf_XleYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese statements give the two equivalent formulations of Problem 8.7. The Lean target ranges over unrestricted real vector spaces, implements both directed bounds from equation (1), and requires a norm-preserving linear isomorphism onto a closed subspace of the finite coordinate model. The products mentioned in the preceding paragraph are contextual. The symmetrized topology is the usual topology of finite Rⁿ. The bibliographical DOI in reference [8] of the paper points to an unrelated corrigendum. The matching article by Conradie, Künzi and Olela Otafudu has DOI 10.1016/j.topol.2017.09.005 and supplies background credit.",
+  "source_digest": "0836c0b6a20cabcc886c81669ac9c88eb37b481be69db9787e04f379fc0d6f89",
+  "target_id": "proposition"
+}

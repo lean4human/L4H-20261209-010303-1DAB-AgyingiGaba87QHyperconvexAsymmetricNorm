@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An asymmetric norm $p\\colon X\\to[0,\\infty)$",
+      "id": "real-space-and-norm",
+      "lean_fragment": "(p : X → ℝ) : Prop :=\n  (∀ x, 0 ≤ p x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d(x_i,x_j)\\le r_i+s_j$",
+      "id": "directed-double-ball",
+      "lean_fragment": "(∀ i j, p (x i - x j) ≤ r i + s j) →\n    ∃ z : X, ∀ i, p (x i - z) ≤ r i ∧ p (z - x i) ≤ s i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$u_\\infty(x,y)=\\max\\bigl(\\{0\\}\\cup\\{x_k-y_k:1\\le k\\le n\\}\\bigr)$",
+      "id": "finite-coordinate-distance",
+      "lean_fragment": "sSup (insert 0 (Set.range x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "closed linear subspace of some",
+      "id": "closed-linear-isometric-representation",
+      "lean_fragment": "IsClosed (S : Set (Fin n → ℝ)) ∧\n      ∃ e : X ≃ₗ[ℝ] S, ∀ x, p x = AgyingiGaba87.coordinateNorm (e x : Fin n → ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cde08f28e2e3f9629971080e73754459b5f700e6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the full universal finite-coordinate representation and permits a counterexample through its negation.",
+      "credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba pose Problem 8.7 in arXiv:2611.32417v1 and v2. Their §2, equation (1) and Lemma 2.4 give the double-ball condition and the coordinate distance. Conradie, Künzi and Olela Otafudu establish vector-lattice structure for Isbell-convex hulls in their 2017 paper, DOI 10.1016/j.topol.2017.09.005. The separate Lean contribution constructs the bounded real sequence counterexample.",
+      "motivation": "The authors ask whether finite coordinate models and their closed linear subspaces exhaust the q-hyperconvex real vector spaces with asymmetric norms.",
+      "statement": "Is every $q$-hyperconvex asymmetrically normed real vector space linearly isometric to a closed linear subspace of some $(\\mathbb R^n,u_\\infty)$ with $n$ finite? Equivalently, does there exist such a space outside this family? The space being classified may have arbitrary dimension.",
+      "title": "Agyingi–Gaba Problem 8.7 on q-Hyperconvex Asymmetrically Normed Spaces"
+    },
+    "zh": {
+      "contribution": "冻结命题表达完整的有限坐标表示全称断言，其否定对应原文询问的反例。",
+      "credit": "Collins Amburo Agyingi 与 Yaé Ulrich Gaba 在 arXiv:2611.32417v1 和 v2 均提出问题 8.7。第 2 节式 (1) 与引理 2.4 分别给出双球条件和坐标距离。Conradie、Künzi 与 Olela Otafudu 的 2017 年论文讨论 Isbell 凸包的向量格结构，正确 DOI 为 10.1016/j.topol.2017.09.005。独立的 Lean 解答贡献为构造有界实数列反例。",
+      "motivation": "作者询问有限坐标模型及其闭线性子空间能否穷尽 q-超凸非对称赋范实向量空间。",
+      "statement": "每个 $q$-超凸非对称赋范实向量空间是否都线性等距同构于某个有限维 $(\\mathbb R^n,u_\\infty)$ 的闭线性子空间？原文也反向询问是否存在这一族以外的例子。待分类空间的维数任意。",
+      "title": "Agyingi–Gaba 问题 8.7：q-超凸非对称赋范实向量空间的结构"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010303-1DAB-AgyingiGaba87QHyperconvexAsymmetricNorm",
+  "review_scope": {
+    "boundary_cases": "The empty family has a witness at zero. The zero-dimensional coordinate convention is redundant with the zero subspace of a one-dimensional model.",
+    "correspondence": {
+      "conclusion": "Some finite coordinate space has a closed real-linear subspace with a surjective linear isometry from the given space, preserving the asymmetric norm on each vector.",
+      "correspondence": "Read AddCommGroup and Module ℝ as a real vector space, Fin n as the n coordinates, Submodule as a linear subspace and LinearEquiv with the pointwise norm equality as an isometric isomorphism. The finite coordinate norm is the supremum after adjoining zero. A family of any index size can be reindexed by its set of triples in X × ℝ × ℝ, preserving both pairwise inequalities and the intersection.",
+      "definitions": "An asymmetric norm has nonnegativity, subadditivity, nonnegative homogeneity and separation in the two directions together. The directed distance is p(x−y). Equation (1) has finite nonnegative radii in both directions. The distance u∞ takes the supremum of coordinatewise positive parts. Closedness uses the symmetrized sup-norm topology, which is the usual finite-dimensional topology.",
+      "hypotheses": "An arbitrary real vector space with an asymmetric norm and q-hyperconvexity for its induced directed distance. The classified space may have arbitrary dimension. In a compatible family the comparison is directed, using rᵢ + sⱼ.",
+      "reviewer": "site-review-d7IfL2rU3uFG_XG86MqLm3XOhrODtnYIIMJkf_XleYU",
+      "scope": "The frozen proposition is the universal representation in the numbered question. Its negation gives the existence asked in the first sentence. The preceding prose mentions products as background. The numbered model family explicitly uses finite Rⁿ and its closed subspaces.",
+      "source_statement": "Agyingi and Gaba, arXiv:2611.32417v2, §8, Problem 8.7 on printed p. 18. The question asks for other examples and equivalently asks whether every space has the stated form up to isometric isomorphism of normed spaces."
+    },
+    "dependencies": "The frozen target uses Mathlib. The separate disproof imports Target and uses standard Mathlib lemmas at the topic's pinned revision.",
+    "domains": "The real vector space X is arbitrary. The coordinate model is indexed by Fin n. The two radius families have real nonnegative values.",
+    "nonvacuity": "The positive-part distance on the real line is the source's concrete q-hyperconvex example. The bounded real sequences with positive-part supremum provide a q-hyperconvex infinite-dimensional example.",
+    "preparer": "site-publication-cde08f28e2e3f9629971080e73754459b5f700e6",
+    "reviewer": "site-review-d7IfL2rU3uFG_XG86MqLm3XOhrODtnYIIMJkf_XleYU",
+    "source_sha256": "0836c0b6a20cabcc886c81669ac9c88eb37b481be69db9787e04f379fc0d6f89",
+    "target_digest": "fea36912c7c7fa7a53bde138ae59d55a348da6ccfbbe88345a9bba922719e294"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collins Amburo Agyingi",
+      "Yaé Ulrich Gaba"
+    ],
+    "locator": "§8, p. 18, Problem 8.7. The finite-radius intersection condition and the coordinate distance are in §2, equation (1) and Lemma 2.4.",
+    "path": "README.md",
+    "prior_credit": "Agyingi and Gaba pose Problem 8.7 and cite Conradie, Künzi and Olela Otafudu for the vector-lattice structure of Isbell-convex hulls. The latter work is cited here for that structural background.",
+    "revision": "cde08f28e2e3f9629971080e73754459b5f700e6",
+    "sha256": "0836c0b6a20cabcc886c81669ac9c88eb37b481be69db9787e04f379fc0d6f89"
+  },
+  "source_digest": "0836c0b6a20cabcc886c81669ac9c88eb37b481be69db9787e04f379fc0d6f89",
+  "sources": {
+    "README.md": {
+      "sha256": "0836c0b6a20cabcc886c81669ac9c88eb37b481be69db9787e04f379fc0d6f89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- An asymmetric norm with separation by the two directions together. -/\ndef AgyingiGaba87.IsAsymmetricNorm {X : Type u} [AddCommGroup X] [Module ℝ X]\n    (p : X → ℝ) : Prop :=\n  (∀ x, 0 ≤ p x) ∧\n  (∀ x y, p (x + y) ≤ p x + p y) ∧\n  (∀ (a : ℝ) (x : X), 0 ≤ a → p (a • x) = a * p x) ∧\n  (∀ x, p x = 0 → p (-x) = 0 → x = 0)\n\n/-- Equation (1) of the source for the directed distance d(x,y) = p(x-y). -/\ndef AgyingiGaba87.IsQHyperconvex {X : Type u} [AddCommGroup X] (p : X → ℝ) : Prop :=\n  ∀ (I : Type u) (x : I → X) (r s : I → ℝ),\n    (∀ i, 0 ≤ r i) → (∀ i, 0 ≤ s i) →\n    (∀ i j, p (x i - x j) ≤ r i + s j) →\n    ∃ z : X, ∀ i, p (x i - z) ≤ r i ∧ p (z - x i) ≤ s i\n\n/-- Positive-part coordinate maximum, equal to zero in dimension zero. -/\nnoncomputable def AgyingiGaba87.coordinateNorm {n : ℕ} (x : Fin n → ℝ) : ℝ :=\n  sSup (insert 0 (Set.range x))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type u) [AddCommGroup X] [Module ℝ X] (p : X → ℝ),\n    AgyingiGaba87.IsAsymmetricNorm p → AgyingiGaba87.IsQHyperconvex p →\n    ∃ (n : ℕ) (S : Submodule ℝ (Fin n → ℝ)),\n      IsClosed (S : Set (Fin n → ℝ)) ∧\n      ∃ e : X ≃ₗ[ℝ] S, ∀ x, p x = AgyingiGaba87.coordinateNorm (e x : Fin n → ℝ)\n",
+    "state": "preparing",
+    "target_digest": "fea36912c7c7fa7a53bde138ae59d55a348da6ccfbbe88345a9bba922719e294"
+  },
+  "target_id": "proposition"
+}
