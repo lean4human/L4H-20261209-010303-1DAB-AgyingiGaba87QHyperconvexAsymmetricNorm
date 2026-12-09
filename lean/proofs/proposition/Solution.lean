@@ -131,9 +131,12 @@ private theorem boundedSequences_not_finite :
   have : Finite (ULift.{u} ℕ) := (he.of_comp forget).finite
   exact not_finite (ULift.{u} ℕ)
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+private theorem boundedSequences_disprove_target : ¬ wishpool_target_prop.{u} := by
   intro h
   obtain ⟨_, _, _, e, _⟩ := h BoundedSequences positiveSup
     positiveSup_isAsymmetricNorm positiveSup_isQHyperconvex
   exact boundedSequences_not_finite
     (FiniteDimensional.of_injective e.toLinearMap e.injective)
+
+theorem wishpool_disproof : ¬ wishpool_target_prop :=
+  boundedSequences_disprove_target
