@@ -24,6 +24,30 @@
           "value": "该问题检验有限坐标模型能否穷尽带非对称范数的 q-超凸实向量空间。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty family has a witness at zero. The zero-dimensional coordinate convention is redundant with the zero subspace of a one-dimensional model.",
+        "correspondence": {
+          "conclusion": "Some finite coordinate space has a closed real-linear subspace with a surjective linear isometry from the given space, preserving the asymmetric norm on each vector.",
+          "correspondence": "Read AddCommGroup and Module ℝ as a real vector space, Fin n as the n coordinates, Submodule as a linear subspace and LinearEquiv with the pointwise norm equality as an isometric isomorphism. The finite coordinate norm is the supremum after adjoining zero. A family of any index size can be reindexed by its set of triples in X × ℝ × ℝ, preserving both pairwise inequalities and the intersection.",
+          "definitions": "An asymmetric norm has nonnegativity, subadditivity, nonnegative homogeneity and separation in the two directions together. The directed distance is p(x−y). Equation (1) has finite nonnegative radii in both directions. The distance u∞ takes the supremum of coordinatewise positive parts. Closedness uses the symmetrized sup-norm topology, which is the usual finite-dimensional topology.",
+          "hypotheses": "An arbitrary real vector space with an asymmetric norm and q-hyperconvexity for its induced directed distance. The classified space may have arbitrary dimension. In a compatible family the comparison is directed, using rᵢ + sⱼ.",
+          "reviewer": "site-review-d7IfL2rU3uFG_XG86MqLm3XOhrODtnYIIMJkf_XleYU",
+          "scope": "The frozen proposition is the universal representation in the numbered question. Its negation gives the existence asked in the first sentence. The preceding prose mentions products as background. The numbered model family explicitly uses finite Rⁿ and its closed subspaces.",
+          "source_statement": "Agyingi and Gaba, arXiv:2611.32417v2, §8, Problem 8.7 on printed p. 18. The question asks for other examples and equivalently asks whether every space has the stated form up to isometric isomorphism of normed spaces."
+        },
+        "dependencies": "The frozen target uses Mathlib. The separate disproof imports Target and uses standard Mathlib lemmas at the topic's pinned revision.",
+        "domains": "The real vector space X is arbitrary. The coordinate model is indexed by Fin n. The two radius families have real nonnegative values.",
+        "evidence": {
+          "audit_sha256": "7375d45243b14ddfe8d875279227dc5862ebdd2610125e35ae8968c61bdc4078",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60dfc8a6f923fecc5d0a81b96e13c551ae0e9e17b4e249496aa258acfcb35c3f"
+        },
+        "nonvacuity": "The positive-part distance on the real line is the source's concrete q-hyperconvex example. The bounded real sequences with positive-part supremum provide a q-hyperconvex infinite-dimensional example.",
+        "preparer": "site-publication-cde08f28e2e3f9629971080e73754459b5f700e6",
+        "reviewer": "site-review-d7IfL2rU3uFG_XG86MqLm3XOhrODtnYIIMJkf_XleYU",
+        "source_sha256": "0836c0b6a20cabcc886c81669ac9c88eb37b481be69db9787e04f379fc0d6f89",
+        "target_digest": "fea36912c7c7fa7a53bde138ae59d55a348da6ccfbbe88345a9bba922719e294"
+      },
       "source": {
         "authors": [
           "Collins Amburo Agyingi",
@@ -35,7 +59,7 @@
         "revision": "cde08f28e2e3f9629971080e73754459b5f700e6",
         "sha256": "0836c0b6a20cabcc886c81669ac9c88eb37b481be69db9787e04f379fc0d6f89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fea36912c7c7fa7a53bde138ae59d55a348da6ccfbbe88345a9bba922719e294"
     }
   }
